@@ -2,77 +2,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly - Habit Tracker</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitly | Daily Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <header>
+    <h1>🌱 Habitly</h1>
+    <p id="current-date"></p>
+  </header>
 
-    <header>
-        <h1>🌱 Habitly</h1>
-        <p>Wednesday, 2 December 2026</p>
-    </header>
+  <main>
+    <section class="quote-section">
+      <h2>✨ Daily Inspiration</h2>
+      <p id="daily-quote">Loading your daily inspiration...</p>
+      <p id="quote-author"></p>
+    </section>
 
-    <main>
-        <section>
-            <h2>Your Progress</h2>
+    <section class="stats-section">
+      <h2>Your Progress</h2>
+      <article>
+        <h3>Done Today</h3>
+        <p id="completed-count">0/0 habits</p>
+      </article>
+      <article>
+        <h3>Best Streak</h3>
+        <p id="best-streak">0 days</p>
+      </article>
+      <article>
+        <h3>This Week</h3>
+        <p id="weekly-progress">0%</p>
+      </article>
+    </section>
 
-            <article>
-                <h3>Done Today</h3>
-                <p>3/5 habits</p>
-            </article>
+    <section class="habits-section">
+      <h2>Your Habits</h2>
+      <form id="habit-form">
+        <input
+          type="text"
+          id="habit-name"
+          placeholder="Enter a new habit"
+          maxlength="60"
+          required
+        >
+        <button type="submit">+ Add Habit</button>
+      </form>
+      <div id="habit-list"></div>
+      <p id="empty-message" hidden>No habits yet. Add your first habit!</p>
+    </section>
+  </main>
 
-            <article>
-                <h3>Best Streak</h3>
-                <p>12 days</p>
-            </article>
-
-            <article>
-                <h3>This Week</h3>
-                <p>78%</p>
-            </article>
-        </section>
-
-        <section>
-            <h2>Your Habits</h2>
-
-            <article>
-                <h3>📚 Read Books</h3>
-                <p>🔥 7 day streak</p>
-                <button>Complete</button>
-            </article>
-
-            <article>
-                <h3>💧 Drink Water</h3>
-                <p>🔥 12 day streak</p>
-                <button>Complete</button>
-            </article>
-
-            <article>
-                <h3>🏃 Exercise</h3>
-                <p>🔥 5 day streak</p>
-                <button>Complete</button>
-            </article>
-
-            <article>
-                <h3>🧘 Meditation</h3>
-                <p>🔥 4 day streak</p>
-                <button>Complete</button>
-            </article>
-
-            <article>
-                <h3>💻 Coding Practice</h3>
-                <p>🔥 9 day streak</p>
-                <button>Complete</button>
-            </article>
-        </section>
-    </main>
-
-    <footer>
-        <p>Built with the CodGen Frontend Internship | codgen.in</p>
-    </footer>
-
+  <footer>
+    Built with the CodGen Frontend Internship | codgen.in
+  </footer>
 </body>
 </html>
