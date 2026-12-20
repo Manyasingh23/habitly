@@ -36,6 +36,10 @@
         <p id="weekly-progress">0%</p>
       </article>
     </section>
+    <section class="weekly-chart-section">
+  <h2>📊 Last 7 Days</h2>
+  <div id="weekly-chart" class="weekly-chart"></div>
+</section>
 
     <section class="habits-section">
       <h2>Your Habits</h2>
@@ -49,6 +53,11 @@
         >
         <button type="submit">+ Add Habit</button>
       </form>
+      <div class="habit-filters">
+  <button type="button" class="filter-btn active" data-filter="all">All</button>
+  <button type="button" class="filter-btn" data-filter="done">Done today</button>
+  <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+</div>
       <div id="habit-list"></div>
       <p id="empty-message" hidden>No habits yet. Add your first habit!</p>
     </section>

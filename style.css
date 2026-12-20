@@ -261,3 +261,118 @@ footer {
   margin-right: 12px;
   margin-bottom: 8px;
 }
+
+/* Weekly chart */
+.weekly-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 180px;
+  padding: 20px 10px;
+  margin-top: 16px;
+  background: var(--card, #ffffff);
+  border-radius: 12px;
+}
+
+.chart-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chart-column {
+  width: 70%;
+  max-width: 36px;
+  min-height: 8px;
+  background: var(--teal, #0F766E);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.chart-bar span {
+  font-size: 13px;
+  color: var(--muted, #666666);
+}
+
+.chart-bar span:last-child {
+  font-weight: 600;
+}
+
+/* Habit filters */
+.habit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--teal, #0F766E);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--teal, #0F766E);
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--teal, #0F766E);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .weekly-chart {
+    gap: 6px;
+    padding: 16px 6px;
+  }
+
+  .chart-column {
+    width: 75%;
+  }
+
+  .chart-bar span {
+    font-size: 11px;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+  }
+  .weekly-chart-section {
+  display: block;
+  margin: 24px 0;
+}
+
+.weekly-chart {
+  display: flex;
+  min-height: 180px;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+}
+
+.chart-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chart-column {
+  width: 28px;
+  min-height: 8px;
+  background: #0F766E;
+  border-radius: 5px 5px 0 0;
+}
+}
