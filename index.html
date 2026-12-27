@@ -4,61 +4,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1F3A">
   <title>Habitly | Daily Habit Tracker</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header>
-    <h1>🌱 Habitly</h1>
+    <div class="header-brand">
+      <h1>🌱 Habitly</h1>
+      <p>Your little steps, your big progress.</p>
+    </div>
+
     <p id="current-date"></p>
+
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="Switch to dark mode"
+      title="Switch theme"
+    >🌙</button>
   </header>
 
   <main>
-    <section class="quote-section">
-      <h2>✨ Daily Inspiration</h2>
-      <p id="daily-quote">Loading your daily inspiration...</p>
-      <p id="quote-author"></p>
+    <section class="quote-section" aria-labelledby="quote-heading">
+      <h2 id="quote-heading">✨ Daily Inspiration</h2>
+      <p id="daily-quote" aria-live="polite">
+        Small steps every day lead to big changes.
+      </p>
+      <p id="quote-author">— Habitly</p>
     </section>
 
-    <section class="stats-section">
-      <h2>Your Progress</h2>
-      <article>
+    <section class="stats-section" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Your Progress</h2>
+
+      <article class="stat-card">
         <h3>Done Today</h3>
         <p id="completed-count">0/0 habits</p>
       </article>
-      <article>
+
+      <article class="stat-card">
         <h3>Best Streak</h3>
         <p id="best-streak">0 days</p>
       </article>
-      <article>
+
+      <article class="stat-card">
         <h3>This Week</h3>
         <p id="weekly-progress">0%</p>
       </article>
     </section>
-    <section class="weekly-chart-section">
-  <h2>📊 Last 7 Days</h2>
-  <div id="weekly-chart" class="weekly-chart"></div>
-</section>
 
-    <section class="habits-section">
-      <h2>Your Habits</h2>
-      <form id="habit-form">
-        <input
-          type="text"
-          id="habit-name"
-          placeholder="Enter a new habit"
-          maxlength="60"
-          required
-        >
-        <button type="submit">+ Add Habit</button>
-      </form>
-      <div class="habit-filters">
-  <button type="button" class="filter-btn active" data-filter="all">All</button>
-  <button type="button" class="filter-btn" data-filter="done">Done today</button>
-  <button type="button" class="filter-btn" data-filter="pending">Pending</button>
-</div>
-      <div id="habit-list"></div>
+    <section class="weekly-chart-section" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">📊 Last 7 Days</h2>
+      <div
+        id="weekly-chart"
+        class="weekly-chart"
+        role="img"
+        aria-label="Habit completion chart for the last seven days"
+      ></div>
+    </section>
+
+    <section class="habits-section" aria-labelledby="habits-heading">
+      <h2 id="habits-heading">Your Habits</h2>
+
+
+<form id="habit-form" class="habit-form">
+  <label class="visually-hidden" for="habit-emoji">Choose an emoji</label>
+  <select id="habit-emoji" aria-label="Choose habit emoji">
+    <option value="🌱">🌱 Plant</option>
+    <option value="💧">💧 Water</option>
+    <option value="📚">📚 Reading</option>
+    <option value="🏃">🏃 Exercise</option>
+    <option value="🧘">🧘 Meditation</option>
+    <option value="🌙">🌙 Sleep</option>
+    <option value="🥗">🥗 Healthy eating</option>
+    <option value="✍️">✍️ Writing</option>
+    <option value="🎯">🎯 Goals</option>
+    <option value="💻">💻 Coding</option>
+    <option value="🧹">🧹 Cleaning</option>
+    <option value="🎨">🎨 Creativity</option>
+  </select>
+
+  <label class="visually-hidden" for="habit-name">New habit name</label>
+  <input
+    type="text"
+    id="habit-name"
+    placeholder="Enter a new habit"
+    maxlength="60"
+    autocomplete="off"
+  >
+  <button type="submit">+ Add Habit</button>
+  <p id="form-message" role="status" aria-live="polite"></p>
+</form>
+
+
+      <div class="habit-filters" aria-label="Filter habits">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
+        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+      </div>
+
+      <div id="habit-list" aria-live="polite"></div>
       <p id="empty-message" hidden>No habits yet. Add your first habit!</p>
     </section>
   </main>
