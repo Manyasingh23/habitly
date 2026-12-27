@@ -587,3 +587,17 @@ footer {
   outline: 3px solid var(--teal, #14b8a6);
   outline-offset: 3px;
 }
+
+/* Fix emoji picker in dark mode */
+[data-theme="dark"] #habit-emoji,
+.dark-mode #habit-emoji {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+[data-theme="dark"] #habit-emoji option,
+.dark-mode #habit-emoji option {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
